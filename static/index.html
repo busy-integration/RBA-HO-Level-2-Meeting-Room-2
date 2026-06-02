@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASDAQ Portfolio Tracker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>NASDAQ Portfolio Tracker</h1>
+  </header>
+
+  <main>
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <section id="summary" class="summary hidden">
+      <div class="summary-item">
+        <span class="label">Total Value</span>
+        <span id="summary-value" class="value">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Cost Basis</span>
+        <span id="summary-cost" class="value">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Gain / Loss</span>
+        <span id="summary-gain" class="value">—</span>
+      </div>
+    </section>
+
+    <section id="add-form-section">
+      <h2>Add Holding</h2>
+      <form id="add-form">
+        <div class="form-row">
+          <label for="input-ticker">Ticker</label>
+          <input id="input-ticker" type="text" placeholder="e.g. AAPL" maxlength="10" required />
+        </div>
+        <div class="form-row">
+          <label for="input-shares">Shares</label>
+          <input id="input-shares" type="number" placeholder="e.g. 10" min="0.0001" step="any" required />
+        </div>
+        <div class="form-row">
+          <label for="input-avg-buy">Avg Buy Price <span class="optional">(optional)</span></label>
+          <input id="input-avg-buy" type="number" placeholder="e.g. 150.00" min="0" step="any" />
+        </div>
+        <div class="form-actions">
+          <button id="add-btn" type="submit">Add Holding</button>
+          <span id="form-error" class="form-error hidden"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="holdings-section">
+      <h2>Holdings</h2>
+      <div id="holdings-container">
+        <p id="empty-msg" class="empty-msg">No holdings yet. Add your first stock above.</p>
+        <table id="holdings-table" class="hidden">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Shares</th>
+              <th>Avg Buy</th>
+              <th>Current Price</th>
+              <th>Current Value</th>
+              <th>Gain / Loss</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="holdings-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
